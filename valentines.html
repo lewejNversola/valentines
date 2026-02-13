@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Date tayo? 💕</title>
+
+<style>
+body{
+    background: linear-gradient(#ffd6e0,#fff0f3);
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-family:Arial;
+    overflow:hidden;
+}
+
+.card{
+    background:white;
+    padding:30px;
+    border-radius:25px;
+    box-shadow:0 15px 35px rgba(0,0,0,.2);
+    text-align:center;
+    width:90%;
+    max-width:360px;
+}
+
+h1{color:#c9184a;}
+
+.buttons{
+    margin-top:25px;
+    position:relative;
+    height:160px;
+}
+
+button{
+    border:none;
+    border-radius:12px;
+    cursor:pointer;
+    position:absolute;
+}
+
+#yes{
+    background:#ff4d6d;
+    color:white;
+    padding:14px 28px;
+    font-size:18px;
+    left:20%;
+    top:80px;
+    transition:.2s;
+}
+
+#no{
+    background:#adb5bd;
+    color:white;
+    padding:14px 28px;
+    font-size:18px;
+    left:60%;
+    top:80px;
+}
+
+.heart{
+    font-size:45px;
+    animation:beat 1s infinite;
+}
+
+@keyframes beat{
+    0%{transform:scale(1)}
+    50%{transform:scale(1.25)}
+    100%{transform:scale(1)}
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+    <div class="heart">❤️</div>
+    <h1>Happy Valentine's</h1>
+    <p id="text">Tara labas tayo bukas, sunduin kita? 🌹</p>
+
+    <div class="buttons">
+        <button id="yes" onclick="yes()">Yes 💖</button>
+        <button id="no" onclick="noClick()">No 🙈</button>
+    </div>
+</div>
+
+<script>
+let size = 18;
+let step = 0;
+
+const messages = [
+"Sure ka ba? 😅",
+"Pag isipan mo mabuti…",
+"Sige na adiii🥺",
+"Ngayon lang eh",
+"sige na adi ko😳",
+"Sige na please 👉👈",
+"Final answer mo na yan?? 😭",
+"Mas masaya pag nag YES 💕",
+"Di na ako hihinga pag nag NO 😵",
+"Okay fine… ikaw bahala 😔",
+"sorry na po 😔",
+"...pero aasa pa rin ako 🥹"
+];
+
+function noClick(){
+
+    // palaki YES
+    size += 8;
+    let yesBtn = document.getElementById("yes");
+    yesBtn.style.fontSize = size + "px";
+    yesBtn.style.padding = (size/1.5)+"px "+(size*1.4)+"px";
+
+    // galaw NO
+    let noBtn = document.getElementById("no");
+    let x = Math.random()*220;
+    let y = Math.random()*110;
+    noBtn.style.left = x+"px";
+    noBtn.style.top = y+"px";
+
+    // change text
+    document.getElementById("text").innerHTML =
+    messages[step % messages.length];
+
+    step++;
+}
+
+function yes(){
+    document.getElementById("text").innerHTML =
+    "YIEEE😍 Date confirmed! See you, i love you💐";
+}
+</script>
+
+</body>
+</html>
